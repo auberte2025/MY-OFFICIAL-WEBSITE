@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+  <meta charset="UTF-8">
+  <title>IT Auberte WEBSITE!</title>
+  <meta name="google" content="notranslate">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; font-family: "Poppins", sans-serif; }
+    body { background: #f8f8f8; color: #222; }
+    header {
+      position: fixed; top: 0; width: 100%;
+      display: flex; justify-content: space-between; align-items: center;
+      background:#1b5e20; padding: 15px 60px; color: white;
+      z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    .logo { font-weight: 600; font-size: 22px; }
+    nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: 500; }
+    nav a:hover { text-decoration: underline; }
+    .search-box { display: flex; align-items: center; gap: 5px; }
+    .search-box input {
+      padding: 6px 10px; border-radius: 5px; border: none; outline: none; font-size: 15px;
+    }
+    .search-box button {
+      padding: 6px 12px; background: #2e7d32; border: none; color: #fff;
+      border-radius: 5px; cursor: pointer;
+    }
+    .search-box button:hover { background: #1b5e20; }
+    #loginModal {
+      display: flex;
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center; align-items: center;
+      z-index: 2000;
+    }
+    .login-content {
+      background: #ffffff; padding: 25px; border-radius: 10px;
+      width: 300px; text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      animation: pop 0.3s ease;
+    }
+    @keyframes pop { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .login-content input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ccc; }
+    .login-content button { width: 100%; padding: 10px; background: #2e7d32; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
+    .login-content button:hover { background: #1b5e20; }
+    section { padding: 100px 60px; min-height: 100vh; }
+    #home { display: flex; align-items: center; justify-content: space-between; background: #a5d6a7; flex-wrap: wrap; padding-top: 120px; }
+    #home .text { max-width: 50%; min-width: 300px; }
+    #home h1 { font-size: 38px; color: #1b5e20; }
+    #home button { background: #2e7d32; color: white; border: none; padding: 10px 20px; margin-right: 10px; border-radius: 5px; cursor: pointer; }
+    #home button:hover { background: #1b5e20; }
+    #home img { width: 40%; border-radius: 10px; min-width: 250px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+    #about { background: #ffffff; text-align: center; }
+    #about h2 { color: #1b5e20; margin-bottom: 20px; }
+    #about img { width: 60%; max-width: 500px; border-radius: 10px; margin-top: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    #about p { max-width: 700px; margin: 0 auto; line-height: 1.6; }
+    #services { background: #2e7d32; color: white; text-align: center; }
+    .feature-list { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 40px; }
+    .feature-card { background: white; color: #222; border: 2px solid #a5d6a7; border-radius: 10px; width: 280px; padding: 15px; box-shadow: 0 2px 6px rgba(100, 84, 248, 0.08); }
+    .feature-card img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin: 10px 0; }
+    #contact { background: #c8e6c9; text-align: center; }
+    #contact form { max-width: 500px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; margin-top: 30px; }
+    footer { background: #1b5e20; color: white; text-align: center; padding: 15px; font-size: 14px; }
+    @media (max-width: 790px) { header { flex-direction: column; gap: 10px; padding: 20px; } #home { flex-direction: column; text-align: center; } #home .text { max-width: 100%; } #home img { width: 80%; margin-top: 20px; } }
+  </style>
+</head>
+<body>
+  <div id="loginModal">
+    <div class="login-content">
+      <h3>Login Required</h3>
+      <input type="text" id="user" placeholder="Username" required>
+      <input type="password" id="pass" placeholder="Password" required>
+      <button onclick="loginNow()">Login</button>
+    </div>
+  </div>
+  <header>
+    <div class="logo">IT Auberte!    Welcome!</div>
+    <div id="timeDisplay" style="color: white; font-weight: 500; margin-left: 20px;"></div>
+
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search here...">
+      <button onclick="searchPage()">Search</button>
+    </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a href="#" onclick="openLogin()">Login</a>
+    </nav>
+  </header>
+  <section id="home">
+    <div class="text">
+      <h1>Computer Business Solutions</h1>
+      <p>Dutanga amahugurwa ya Software Engeneering, tugurisha mudasobwa nshya/used, kandi tukanasana izangiritse.</p>
+      <a href="#about"><button>About Us</button></a>
+      <a href="#contact"><button>Contact Now</button></a>
+    </div>
+    <img src="computer5 - Copy.jpg" alt="Computer Business">
+  </section>
+  <section id="about">
+    <h2>About my business</h2>
+    <p>Dutanga serivisi kubya electronic tukanabaha n'ibikoresho byose bya Electronic.</p>
+    <img src="computer4.jpg" alt="Computer">
+  </section>
+  <section id="services">
+    <h2>Our Services</h2>
+    <div class="feature-list">
+      <div class="feature-card">
+        <img src="computer8.jpg" alt="Sales">
+        <h3>Computer Sales</h3>
+        <p>Tuguha piece zose za computer  tugukorera installation kubunu.ndetse tunaguha bonus iyo utsinze ibibazo tukubaza bijyanye na software development</p>
+      </div>
+      <div class="feature-card">
+        <img src="coumputer1.jpg" alt="Repair">
+        <h3>Maintenance</h3>
+        <p>Dusana mudasobwa zose zangiritse.tukanakora change kuri piece zangiritse,tukanakora unlock kuri devices zananiranye cg tugakora boot.</p>
+      </div>
+      <div class="feature-card">
+        <img src="computer4.jpg" alt="IT">
+        <h3>IT Services</h3>
+        <p>Duhugura kuri Website Engineering n’ibindi bijyanye na software development mugihe gito cyane ukaba uri umu developer nyawe!.</p>
+      </div>
+    </div>
+  </section>
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>Submit your problem!</p>
+    <form>
+      <p>Call 0795292115 or 0739013816</p>
+      <input type="text" placeholder="Phone or Email" required>
+      <textarea rows="2" placeholder="Write your problem..."></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+  <footer>
+    <p>© 2025 IT HIRWA AUBERTE</p>
+  </footer>
+  <script>
+    function openLogin() { document.getElementById("loginModal").style.display = "flex"; }
+    function loginNow() {
+      let u = document.getElementById("user").value.trim().toLowerCase();
+      let p = document.getElementById("pass").value.trim();
+      if (u === "it auberte" && p === "23282") { document.getElementById("loginModal").style.display = "none"; }
+      else { alert("Wrong username or password!"); }
+    }
+    function searchPage() {
+      let input = document.getElementById("searchInput").value.trim().toLowerCase();
+      switch(input) {
+        case 'home': window.location.href = "#home"; break;
+        case 'about': window.location.href = "#about"; break;
+        case 'services': window.location.href = "#services"; break;
+        case 'contact': window.location.href = "#contact"; break;
+        default: alert("Section ntirabonetse! Andika: home, about, services cyangwa contact.");
+      }
+    }
+    document.getElementById("searchInput").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") { searchPage(); }
+    });
+function updateTime() {
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('en-US', { hour12: false });
+  document.getElementById('timeDisplay').textContent = timeStr;
+}
+setInterval(updateTime, 1000);
+updateTime();
+
+  </script>
+</body>
+</html>
